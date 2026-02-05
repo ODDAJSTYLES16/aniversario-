@@ -1,0 +1,113 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden; /* Para que los corazones no estiren la página */
+    position: relative;
+}
+
+/* Efecto de corazones flotantes en el fondo */
+.background-hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    bottom: -10px;
+    background-color: rgba(255, 255, 255, 0.6);
+    display: inline-block;
+    height: 30px;
+    width: 30px;
+    margin: 0 10px;
+    transform: rotate(-45deg);
+    animation: float 6s ease-in infinite;
+}
+
+.heart::after, .heart::before {
+    content: "";
+    background-color: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    height: 30px;
+    position: absolute;
+    width: 30px;
+}
+
+.heart::before { top: -15px; left: 0; }
+.heart::after { left: 15px; top: 0; }
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(-45deg) scale(0.5); opacity: 1; }
+    100% { transform: translateY(-100vh) rotate(-45deg) scale(1.2); opacity: 0; }
+}
+
+/* Contenedor principal */
+.container {
+    z-index: 10;
+    width: 90%;
+    max-width: 500px;
+}
+
+/* Tarjeta con efecto Glassmorphism (Vidrio) */
+.glass-card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 40px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    text-align: center;
+    color: #5a3e3e;
+}
+
+.title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #d63384;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.message {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    min-height: 80px; /* Evita saltos cuando escribe */
+}
+
+.timer-box {
+    background: rgba(255, 255, 255, 0.5);
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.counter {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #d63384;
+    margin-top: 5px;
+}
+
+.signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    margin-top: 20px;
+    color: #333;
+}
